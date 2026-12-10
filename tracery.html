@@ -1,283 +1,436 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Technology in Football</title>
 
     <style>
         body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            height: 100vh;
             font-family: Arial, sans-serif;
+            background: #e8f0eb;
             margin: 0;
-            padding: 0;
-            background-color: lightblue;
-        }
-
-        #title-container {
-            width: 100%;
+            color: #172a21;
             text-align: center;
-            max-height: 300px;
-            font-size: 4em;
         }
 
-        @media (max-width: 600px) {
-            #title-container {
-                max-height: 200px;
-            }
+        header {
+            background: #123524;
+            color: white;
+            padding: 45px 20px;
+        }
 
-            #text-container {
-                width: 100%;
-            }
+        h1 {
+            font-size: 2.6em;
+            margin: 15px 0;
+        }
+
+        header a {
+            color: white;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px #00000012;
+        }
+
+        select, button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            margin: 8px;
+        }
+
+        select {
+            background: white;
+            border: 1px solid #999;
+            max-width: 100%;
+        }
+
+        button {
+            background: #23643f;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #123524;
         }
 
         #text-container {
-            text-align: center;
             font-size: 1.5em;
-            color: #431bf7c6;
-            margin: auto;
-            border: 0px solid black;
-            padding: 10px;
-            width: 600px;
+            line-height: 1.6;
         }
 
-        #button-container {
-            position: fixed;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            width: 100%;
+        #technology-name {
+            color: #23643f;
+            font-weight: bold;
         }
 
-        .button {
-            margin: 10px;
-            font-size: 2em;
+        #limitations {
+            background: #f4f0e5;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        #counter {
+            color: #666;
+            font-size: 14px;
         }
 
         .modal {
             display: none;
             position: fixed;
             z-index: 1;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             overflow: auto;
-            background-color: rgb(0,0,0);
-            background-color: rgba(0,0,0,0.4);
+            background: rgba(0,0,0,0.5);
         }
 
         .modal-content {
-            background-color: #fefefe;
-            margin: 15% auto;
-            padding: 20px;
-            border: 1px solid #888;
+            background: white;
+            margin: 10vh auto;
+            padding: 25px;
             width: 80%;
-            font-size: 2em;
+            max-width: 650px;
+            border-radius: 12px;
+            text-align: left;
+            line-height: 1.7;
         }
 
         .close {
-            color: #aaa;
             float: right;
+            cursor: pointer;
             font-size: 28px;
-            font-weight: bold;
+        }
+
+        footer {
+            font-size: 14px;
+            padding: 25px;
+            color: #666;
         }
     </style>
 </head>
 
 <body>
 
-    <p>
-        <a href="https://danani004.github.io/DIG3171/">Home</a>
-    </p>
+<header>
+    <a href="https://danani004.github.io/DIG3171/">Home</a>
 
-    <p>
-        This template was copied from
-        <a href="https://iloveepoetry.org/creative/tracery2htmltemplate.html">
-            Leonardo Flores's page
-        </a>
-        and modified for this class.
-    </p>
+    <h1>Technology in Football</h1>
 
-    <div id="title-container">Technology in Football</div>
+    <p>Explore how technology is changing the game.</p>
+</header>
 
-    <div id="text-container">
-        Exploring Technology in Football
-    </div>
+<main>
 
-    <div id="button-container">
-        <button class="button" onclick="displayAbout()">About</button>
-        <button class="button" onclick="displayString()">Regenerate</button>
-    </div>
+    <h2>Explore a Technology</h2>
 
-    <div id="myModal" class="modal">
-        <div class="modal-content">
-            <span class="close">×</span>
+    <label for="category">Choose a technology:</label>
 
-            <p>
-                This project explores how technology has changed football and the
-                ways athletes train and perform. Technologies such as GPS trackers,
-                wearable sensors, video analysis, and artificial intelligence allow
-                coaches and athletes to monitor performance, analyze gameplay, and
-                make decisions about training. Research has shown that wearable
-                technology can be used to measure and monitor physical activity and
-                athletic performance (Li et al., 2016). Through Tracery, this project
-                uses procedural text generation to demonstrate different ways
-                technology can influence football players and teams.
-            </p>
+    <br>
+
+    <select id="category" onchange="displayString()">
+        <option value="all">All Technologies</option>
+        <option value="gps">GPS Trackers</option>
+        <option value="wearable">Wearable Technology</option>
+        <option value="video">Video Analysis</option>
+        <option value="ai">Artificial Intelligence</option>
+        <option value="motion">Motion Sensors</option>
+    </select>
+
+    <div class="card">
+
+        <p id="technology-name"></p>
+
+        <div id="text-container" aria-live="polite"></div>
+
+        <div id="limitations">
+            <strong>Potential Limitation</strong>
+            <p id="limitation-text"></p>
         </div>
+
     </div>
 
-    <script>
+    <label>
+        <input type="checkbox" id="show-limitations"
+            checked onchange="toggleLimitations()">
+        Show potential limitations
+    </label>
 
-        var obj = {
+    <br>
 
-            "origin": [
-                "Using #technology# has changed how #athlete# #impact# in football.",
-                "#technology# allows football teams to #benefit# during games.",
-                "Modern #athlete# use #technology# to #impact#."
+    <button onclick="displayString()">Regenerate</button>
+    <button onclick="resetProject()">Reset</button>
+    <button onclick="displayAbout()">About</button>
+
+    <p id="counter"></p>
+
+    <label>
+        <input type="checkbox" id="auto-generate" checked>
+        Automatically regenerate every 30 seconds
+    </label>
+
+</main>
+
+<div id="myModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeAbout()">×</span>
+
+        <h2>About This Project</h2>
+
+        <p>
+            This project explores how technology has changed
+            football and the ways athletes train and perform.
+            Technologies such as GPS trackers, wearable
+            sensors, video analysis, and artificial intelligence
+            allow coaches and athletes to monitor performance,
+            analyze gameplay, and make decisions about training.
+            Research has shown that wearable technology can be
+            used to measure and monitor physical activity and
+            athletic performance (Li et al., 2016).
+        </p>
+
+        <p>
+            Through Tracery-style procedural text generation,
+            this project demonstrates different ways technology
+            can influence football players and teams.
+        </p>
+
+        <p>
+            The expanded version allows users to select specific
+            technologies and explore both their benefits and
+            potential limitations. Artificial intelligence was
+            used to assist with developing these new features.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    This template was originally adapted from
+    <a href="https://iloveepoetry.org/creative/tracery2htmltemplate.html">
+        Leonardo Flores's page
+    </a>
+    and modified for DIG3171.
+</footer>
+
+<script>
+
+    var technologies = {
+
+        gps: {
+            name: "GPS Trackers",
+            impact: [
+                "monitor player movement",
+                "measure running distance",
+                "evaluate training intensity",
+                "track player speed"
             ],
-
-            "technology": [
-                "video replay",
-                "wearable technology",
-                "GPS trackers",
-                "motion sensors",
-                "AI technology"
-            ],
-
-            "athlete": [
-                "professional football players",
-                "college football players",
-                "quarterbacks",
-                "wide receivers",
-                "defensive players"
-            ],
-
-            "impact": [
-                "train for games",
-                "track their performance",
-                "prevent injuries",
-                "improve their skills",
-                "prepare for competition"
-            ],
-
-            "benefit": [
-                "make better decisions",
-                "analyze their opponents",
-                "review important plays",
-                "improve their strategy",
-                "track player performance"
+            limitations: [
+                "Collecting location and performance data raises privacy concerns.",
+                "GPS measurements may be less reliable in certain environments."
             ]
+        },
 
-        };
+        wearable: {
+            name: "Wearable Technology",
+            impact: [
+                "monitor physical activity",
+                "evaluate training intensity",
+                "track physiological responses",
+                "support recovery decisions"
+            ],
+            limitations: [
+                "Athletes may have concerns about how their personal data is used.",
+                "Wearable measurements should not replace professional medical judgment."
+            ]
+        },
 
+        video: {
+            name: "Video Analysis",
+            impact: [
+                "review important plays",
+                "analyze opponents",
+                "identify tactical weaknesses",
+                "evaluate player decision-making"
+            ],
+            limitations: [
+                "Video footage may not capture every aspect of player performance.",
+                "Reviewing large amounts of footage can be time-consuming."
+            ]
+        },
 
-        function generateString(rule) {
-            return expandRule(rule);
+        ai: {
+            name: "Artificial Intelligence",
+            impact: [
+                "identify patterns in gameplay",
+                "analyze performance data",
+                "support strategic decisions",
+                "evaluate opponent tendencies"
+            ],
+            limitations: [
+                "AI recommendations may contain errors and require human oversight.",
+                "The quality of AI predictions depends on the quality of its data."
+            ]
+        },
+
+        motion: {
+            name: "Motion Sensors",
+            impact: [
+                "analyze body movement",
+                "evaluate movement patterns",
+                "study athletic technique",
+                "identify changes in movement"
+            ],
+            limitations: [
+                "Incorrect sensor placement can affect measurement accuracy.",
+                "Motion data requires careful interpretation."
+            ]
         }
 
+    };
 
-        function expandRule(rule) {
-            var result = rule;
-            var match = /#(\w+(?:\.\w+)*)#/.exec(result);
+    var obj = {
 
-            while (match) {
-                var tag = match[1];
-                var replacement = handleTag(tag);
-                result = result.replace(match[0], replacement);
-                match = /#(\w+(?:\.\w+)*)#/.exec(result);
+        origin: [
+            "#technology# can help #athlete# #impact#.",
+            "By using #technology#, #athlete# can #impact#.",
+            "Football teams use #technology# to #impact#.",
+            "During training, #athlete# can use #technology# to #impact#.",
+            "One application of #technology# in football is helping teams #impact#."
+        ],
+
+        athlete: [
+            "professional football players",
+            "college football players",
+            "football coaches",
+            "quarterbacks",
+            "defensive players"
+        ],
+
+        technology: [],
+        impact: []
+
+    };
+
+    var generatedCount = 0;
+
+    function randomChoice(options) {
+        return options[Math.floor(Math.random() * options.length)];
+    }
+
+    function generateString(rule) {
+        return rule.replace(/#(\w+)#/g, function(match, key) {
+            if (!obj[key] || obj[key].length === 0) {
+                return match;
             }
 
-            return result;
+            return randomChoice(obj[key]);
+        });
+    }
+
+    function displayString() {
+
+        var selected = document.getElementById("category").value;
+
+        if (selected === "all") {
+            selected = randomChoice(Object.keys(technologies));
         }
 
+        var technology = technologies[selected];
 
-        function handleTag(tag) {
-            var parts = tag.split('.');
-            var key = parts[0];
-            var modifiers = parts.slice(1);
+        obj.technology = [technology.name.toLowerCase()];
+        obj.impact = technology.impact;
 
-            if (!obj[key]) return "#" + tag + "#";
+        var sentence = generateString(randomChoice(obj.origin));
 
-            var selected =
-                obj[key][Math.floor(Math.random() * obj[key].length)];
+        sentence =
+            sentence.charAt(0).toUpperCase() + sentence.slice(1);
 
-            var result = expandRule(selected);
+        document.getElementById("technology-name").textContent =
+            technology.name;
 
-            if (modifiers.includes('capitalize') && result.length > 0) {
-                result =
-                    result.charAt(0).toUpperCase() + result.slice(1);
-            }
+        document.getElementById("text-container").textContent =
+            sentence;
 
-            return result;
-        }
+        document.getElementById("limitation-text").textContent =
+            randomChoice(technology.limitations);
 
+        generatedCount++;
 
-        function displayString() {
-            var randomIndex =
-                Math.floor(Math.random() * obj.origin.length);
+        document.getElementById("counter").textContent =
+            "Insights generated: " + generatedCount;
 
-            document.getElementById("text-container").innerHTML =
-                generateString(obj.origin[randomIndex]);
-        }
+        toggleLimitations();
+    }
 
+    function toggleLimitations() {
+
+        var checked =
+            document.getElementById("show-limitations").checked;
+
+        document.getElementById("limitations").style.display =
+            checked ? "block" : "none";
+    }
+
+    function resetProject() {
+
+        document.getElementById("category").value = "all";
+        document.getElementById("show-limitations").checked = true;
+        document.getElementById("auto-generate").checked = true;
+
+        generatedCount = 0;
 
         displayString();
+    }
 
-        setInterval(displayString, 30000);
+    function displayAbout() {
+        document.getElementById("myModal").style.display = "block";
+    }
 
+    function closeAbout() {
+        document.getElementById("myModal").style.display = "none";
+    }
 
-        var modal = document.getElementById("myModal");
+    window.onclick = function(event) {
+        if (event.target === document.getElementById("myModal")) {
+            closeAbout();
+        }
+    };
 
-        var span =
-            document.getElementsByClassName("close")[0];
+    window.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeAbout();
+        }
+    });
 
+    displayString();
 
-        span.onclick = function() {
-            modal.style.display = "none";
-        };
+    setInterval(function() {
 
-
-        window.onclick = function(event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        };
-
-
-        function displayAbout() {
-            modal.style.display = "block";
+        if (document.getElementById("auto-generate").checked) {
+            displayString();
         }
 
+    }, 30000);
 
-        function goFullscreen() {
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen();
-
-            } else if (document.documentElement.mozRequestFullScreen) {
-                document.documentElement.mozRequestFullScreen();
-
-            } else if (document.documentElement.webkitRequestFullscreen) {
-                document.documentElement.webkitRequestFullscreen();
-
-            } else if (document.documentElement.msRequestFullscreen) {
-                document.documentElement.msRequestFullscreen();
-            }
-        }
-
-    </script>
-
-    <iframe
-        id="IgP8dKVP"
-        frameborder="0"
-        src="./grammar2_files/translateSandbox.html"
-        style="width: 0px; height: 0px; display: none;">
-    </iframe>
+</script>
 
 </body>
 </html>
