@@ -85,7 +85,7 @@
             line-height: 1.5;
         }
 
-        #counter {
+        #counter, #manager-counter {
             color: #666;
             font-size: 14px;
         }
@@ -121,75 +121,281 @@
             padding: 25px;
             color: #666;
         }
+
+        .mode-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .mode-navigation button[aria-pressed="false"] {
+            background: white;
+            color: #123524;
+            border: 1px solid #23643f;
+        }
+
+        #manager-mode .card {
+            text-align: left;
+        }
+
+        #scenario-story {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        #decision-options button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 10px 0;
+            background: #edf5ef;
+            color: #172a21;
+            border: 1px solid #a7b9ac;
+        }
+
+        #decision-options button:hover {
+            background: #dceade;
+        }
+
+        #decision-options button[aria-pressed="true"] {
+            background: #23643f;
+            color: white;
+        }
+
+        #consequence {
+            background: #f4f0e5;
+            border-left: 4px solid #23643f;
+            padding: 16px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        button:focus-visible,
+        select:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #b38220;
+            outline-offset: 3px;
+        }
+
+        .eyebrow {
+            color: #23643f;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 12px;
+                margin: 12px auto;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
     </style>
 </head>
 
 <body>
 
 <header>
+
     <a href="https://danani004.github.io/DIG3171/">Home</a>
 
     <h1>Technology in Football</h1>
 
-    <p>Explore how technology is changing the game.</p>
+    <p>
+        Explore how technology is changing the game.
+    </p>
+
 </header>
 
 <main>
 
-    <h2>Explore a Technology</h2>
+    <!-- Navigation between the two project modes -->
 
-    <label for="category">Choose a technology:</label>
+    <nav class="mode-navigation" aria-label="Project modes">
 
-    <br>
+        <button id="explore-tab"
+                aria-pressed="true"
+                onclick="switchMode('explore')">
+            Explore Technologies
+        </button>
 
-    <select id="category" onchange="displayString()">
-        <option value="all">All Technologies</option>
-        <option value="gps">GPS Trackers</option>
-        <option value="wearable">Wearable Technology</option>
-        <option value="video">Video Analysis</option>
-        <option value="ai">Artificial Intelligence</option>
-        <option value="motion">Motion Sensors</option>
-    </select>
+        <button id="manager-tab"
+                aria-pressed="false"
+                onclick="switchMode('manager')">
+            Manager Mode
+        </button>
 
-    <div class="card">
+    </nav>
 
-        <p id="technology-name"></p>
 
-        <div id="text-container" aria-live="polite"></div>
+    <!-- ORIGINAL TECHNOLOGY EXPLORER -->
 
-        <div id="limitations">
-            <strong>Potential Limitation</strong>
-            <p id="limitation-text"></p>
+    <section id="explore-mode">
+
+        <h2>Explore a Technology</h2>
+
+        <p>
+            Discover how different technologies influence
+            football players, coaches, and teams.
+        </p>
+
+        <label for="category">Choose a technology:</label>
+
+        <br>
+
+        <select id="category" onchange="displayString()">
+
+            <option value="all">All Technologies</option>
+            <option value="gps">GPS Trackers</option>
+            <option value="wearable">Wearable Technology</option>
+            <option value="video">Video Analysis</option>
+            <option value="ai">Artificial Intelligence</option>
+            <option value="motion">Motion Sensors</option>
+
+        </select>
+
+        <div class="card">
+
+            <p id="technology-name"></p>
+
+            <div id="text-container" aria-live="polite"></div>
+
+            <div id="limitations">
+
+                <strong>Potential Limitation</strong>
+
+                <p id="limitation-text"></p>
+
+            </div>
+
         </div>
 
-    </div>
+        <label>
 
-    <label>
-        <input type="checkbox" id="show-limitations"
-            checked onchange="toggleLimitations()">
-        Show potential limitations
-    </label>
+            <input type="checkbox"
+                   id="show-limitations"
+                   checked
+                   onchange="toggleLimitations()">
 
-    <br>
+            Show potential limitations
 
-    <button onclick="displayString()">Regenerate</button>
-    <button onclick="resetProject()">Reset</button>
+        </label>
+
+        <br>
+
+        <button onclick="displayString()">Regenerate</button>
+
+        <button onclick="resetProject()">Reset</button>
+
+        <p id="counter"></p>
+
+        <label>
+
+            <input type="checkbox" id="auto-generate" checked>
+
+            Automatically regenerate every 30 seconds
+
+        </label>
+
+    </section>
+
+
+    <!-- NEW INTERACTIVE MANAGER MODE -->
+
+    <section id="manager-mode" hidden>
+
+        <h2>Football Manager Mode</h2>
+
+        <p>
+            You are a football team manager. Make decisions
+            about technology and explore their potential
+            benefits, risks, and human consequences.
+        </p>
+
+        <label for="manager-category">
+            Choose a technology:
+        </label>
+
+        <select id="manager-category" onchange="newScenario()">
+
+            <option value="all">All Technologies</option>
+            <option value="gps">GPS Trackers</option>
+            <option value="wearable">Wearable Technology</option>
+            <option value="video">Video Analysis</option>
+            <option value="ai">Artificial Intelligence</option>
+            <option value="motion">Motion Sensors</option>
+
+        </select>
+
+        <article class="card">
+
+            <p class="eyebrow" id="scenario-technology"></p>
+
+            <h3 id="scenario-title"></h3>
+
+            <p id="scenario-story"></p>
+
+            <p>
+                <strong>What would you do?</strong>
+            </p>
+
+            <div id="decision-options"></div>
+
+            <div id="consequence" aria-live="polite" hidden></div>
+
+        </article>
+
+        <button onclick="newScenario()">
+            Next Scenario
+        </button>
+
+        <button onclick="resetManager()">
+            Reset Manager Mode
+        </button>
+
+        <p id="manager-counter"></p>
+
+        <p>
+            <small>
+                These are fictional educational scenarios.
+                Consequences represent possible trade-offs,
+                not guaranteed outcomes or medical advice.
+            </small>
+        </p>
+
+    </section>
+
     <button onclick="displayAbout()">About</button>
 
-    <p id="counter"></p>
-
-    <label>
-        <input type="checkbox" id="auto-generate" checked>
-        Automatically regenerate every 30 seconds
-    </label>
-
 </main>
+
+
+<!-- ABOUT SECTION -->
 
 <div id="myModal" class="modal">
 
     <div class="modal-content">
 
-        <span class="close" onclick="closeAbout()">×</span>
+        <button class="close"
+                onclick="closeAbout()"
+                aria-label="Close About">
+            &times;
+        </button>
 
         <h2>About This Project</h2>
 
@@ -211,11 +417,48 @@
             can influence football players and teams.
         </p>
 
+        <h3>Explore Technologies</h3>
+
         <p>
-            The expanded version allows users to select specific
-            technologies and explore both their benefits and
-            potential limitations. Artificial intelligence was
-            used to assist with developing these new features.
+            The original procedural text generator allows
+            users to select specific technologies and explore
+            their benefits and potential limitations.
+        </p>
+
+        <h3>Manager Mode</h3>
+
+        <p>
+            Manager Mode expands the original project by
+            allowing users to take on the role of a football
+            manager. Users encounter different situations
+            involving technology and make decisions that
+            reveal potential advantages and disadvantages.
+        </p>
+
+        <p>
+            Rather than providing correct or incorrect answers,
+            the project encourages users to think critically
+            about privacy, fairness, athlete well-being,
+            human judgment, and dependence on technology.
+        </p>
+
+        <h3>Human-AI Collaboration</h3>
+
+        <p>
+            Artificial intelligence was used collaboratively
+            to improve the original digital project.
+            Through discussion with AI, the student selected
+            a two-mode design that preserved the original
+            procedural text generator while introducing an
+            interactive management experience.
+        </p>
+
+        <p>
+            The student decided to focus on independent
+            scenarios, qualitative consequences, and ethical
+            trade-offs instead of budgets or numerical
+            scoring systems. AI assisted with brainstorming,
+            scenario development, and code implementation.
         </p>
 
     </div>
@@ -223,209 +466,933 @@
 </div>
 
 <footer>
+
     This template was originally adapted from
+
     <a href="https://iloveepoetry.org/creative/tracery2htmltemplate.html">
         Leonardo Flores's page
     </a>
+
     and modified for DIG3171.
+
 </footer>
 
+
 <script>
+
+    // ORIGINAL TECHNOLOGY DATA
 
     var technologies = {
 
         gps: {
+
             name: "GPS Trackers",
+
             impact: [
                 "monitor player movement",
                 "measure running distance",
                 "evaluate training intensity",
                 "track player speed"
             ],
+
             limitations: [
                 "Collecting location and performance data raises privacy concerns.",
                 "GPS measurements may be less reliable in certain environments."
             ]
+
         },
 
         wearable: {
+
             name: "Wearable Technology",
+
             impact: [
                 "monitor physical activity",
                 "evaluate training intensity",
                 "track physiological responses",
                 "support recovery decisions"
             ],
+
             limitations: [
                 "Athletes may have concerns about how their personal data is used.",
                 "Wearable measurements should not replace professional medical judgment."
             ]
+
         },
 
         video: {
+
             name: "Video Analysis",
+
             impact: [
                 "review important plays",
                 "analyze opponents",
                 "identify tactical weaknesses",
                 "evaluate player decision-making"
             ],
+
             limitations: [
                 "Video footage may not capture every aspect of player performance.",
                 "Reviewing large amounts of footage can be time-consuming."
             ]
+
         },
 
         ai: {
+
             name: "Artificial Intelligence",
+
             impact: [
                 "identify patterns in gameplay",
                 "analyze performance data",
                 "support strategic decisions",
                 "evaluate opponent tendencies"
             ],
+
             limitations: [
                 "AI recommendations may contain errors and require human oversight.",
                 "The quality of AI predictions depends on the quality of its data."
             ]
+
         },
 
         motion: {
+
             name: "Motion Sensors",
+
             impact: [
                 "analyze body movement",
                 "evaluate movement patterns",
                 "study athletic technique",
                 "identify changes in movement"
             ],
+
             limitations: [
                 "Incorrect sensor placement can affect measurement accuracy.",
                 "Motion data requires careful interpretation."
             ]
+
         }
 
     };
+
+
+    // ORIGINAL PROCEDURAL TEXT GENERATION RULES
 
     var obj = {
 
         origin: [
+
             "#technology# can help #athlete# #impact#.",
+
             "By using #technology#, #athlete# can #impact#.",
+
             "Football teams use #technology# to #impact#.",
+
             "During training, #athlete# can use #technology# to #impact#.",
+
             "One application of #technology# in football is helping teams #impact#."
+
         ],
 
         athlete: [
+
             "professional football players",
+
             "college football players",
+
             "football coaches",
+
             "quarterbacks",
+
             "defensive players"
+
         ],
 
         technology: [],
+
         impact: []
 
     };
 
+
+    // PROJECT VARIABLES
+
     var generatedCount = 0;
 
+    var activeMode = "explore";
+
+    var currentScenario = null;
+
+    var previousScenario = null;
+
+    var scenariosExplored = 0;
+
+    var answered = false;
+
+
+    // MANAGER MODE SCENARIOS
+    // Each scenario contains a title, description,
+    // three decisions, and three consequences.
+
+    var scenarioBank = {
+
+        gps: [
+
+            [
+                "Tracking Beyond Training",
+
+                "Your performance staff wants to monitor players outside scheduled training to better understand their activity. Some players object because of privacy concerns.",
+
+                "Require tracking outside training",
+
+                "You gain more consistent information about player activity, but mandatory monitoring could undermine privacy and trust between players and management.",
+
+                "Reject tracking outside training",
+
+                "You protect players' privacy and personal time, but the performance staff loses potentially useful information about activity outside practice.",
+
+                "Offer voluntary tracking with clear consent",
+
+                "You respect player autonomy while allowing interested athletes to participate. However, the information collected may be less consistent."
+            ],
+
+            [
+                "Training Intensity",
+
+                "GPS data suggests a player has covered less distance than teammates. However, the player has a different tactical role.",
+
+                "Increase the player's workload",
+
+                "The additional training may improve conditioning, but the decision could ignore the unique demands of the player's role.",
+
+                "Keep the current workload",
+
+                "You preserve the player's existing training routine, but you may overlook a genuine conditioning issue.",
+
+                "Review role-specific data with staff",
+
+                "You gain a better understanding of the data by considering the player's responsibilities, but this requires additional time and analysis."
+            ],
+
+            [
+                "Sharing Performance Data",
+
+                "A commercial partner asks for access to player tracking data to develop a new sports technology product.",
+
+                "Share data with permission and safeguards",
+
+                "You support technological innovation, but sharing personal information introduces risks involving data ownership and secondary use.",
+
+                "Decline the request",
+
+                "You protect player information, but the team loses a potential opportunity for technological collaboration.",
+
+                "Offer aggregated data instead",
+
+                "You reduce individual privacy exposure, but the information may be less useful to the commercial partner."
+            ]
+
+        ],
+
+
+        wearable: [
+
+            [
+                "Fatigue Before a Game",
+
+                "A wearable device flags unusual fatigue before an important game, but the athlete insists they feel ready.",
+
+                "Reduce the planned workload pending assessment",
+
+                "You prioritize caution and player well-being, but changing the workload could disrupt the athlete's preparation.",
+
+                "Request an immediate professional assessment",
+
+                "You combine technological evidence with professional expertise, but the assessment requires staff time and resources.",
+
+                "Discuss the reading with the athlete and staff",
+
+                "You consider the athlete's personal experience alongside the data, but the unusual reading still requires careful interpretation."
+            ],
+
+            [
+                "Access to Wellness Data",
+
+                "Your coaching staff wants access to detailed personal wellness information collected through wearable devices.",
+
+                "Limit access to authorized health staff",
+
+                "You protect sensitive athlete information, but coaches receive less detailed information for training decisions.",
+
+                "Share relevant summaries with player consent",
+
+                "You support training decisions while respecting privacy, but maintaining appropriate boundaries requires careful management.",
+
+                "Allow players to choose what they share",
+
+                "You strengthen player autonomy and trust, but coaches may receive inconsistent information."
+            ],
+
+            [
+                "Unequal Equipment",
+
+                "Your team has only enough wearable devices for some of its players.",
+
+                "Prioritize players with specific monitoring needs",
+
+                "You direct resources toward athletes who may benefit most, but other players could feel excluded.",
+
+                "Rotate devices between players",
+
+                "You provide broader access to the technology, but rotating devices interrupts continuous performance records.",
+
+                "Wait until everyone can participate",
+
+                "You promote equal access to technology, but the team must delay receiving its potential benefits."
+            ]
+
+        ],
+
+
+        video: [
+
+            [
+                "Preparing for a Rival",
+
+                "Your video analysts discover a weakness in an opponent's defense. Exploiting it would require changing the formation your players have practiced.",
+
+                "Adopt the new formation",
+
+                "You may gain a tactical advantage, but unfamiliar strategies could disrupt team coordination.",
+
+                "Retain the existing formation",
+
+                "You maintain consistency and familiarity, but may miss a valuable opportunity to exploit the opponent's weakness.",
+
+                "Test the new formation during practice",
+
+                "You evaluate the strategy before fully committing, but this uses limited preparation time."
+            ],
+
+            [
+                "Public Criticism",
+
+                "A coach wants to show a player's mistakes during a full-team video analysis session.",
+
+                "Review the footage with the team respectfully",
+
+                "The entire team can learn from the situation, but the individual player may feel embarrassed or singled out.",
+
+                "Review the footage privately",
+
+                "You protect the player's confidence, but other team members lose an opportunity to learn from the situation.",
+
+                "Use anonymized or alternative examples",
+
+                "You reduce personal criticism while encouraging learning, but some important context may be lost."
+            ],
+
+            [
+                "Limited Footage",
+
+                "The available video footage shows only a small portion of an opponent's recent games.",
+
+                "Build a strategy around the available footage",
+
+                "You make use of the information available, but you risk drawing conclusions from an incomplete sample.",
+
+                "Rely on existing scouting reports",
+
+                "You avoid placing too much confidence in limited footage, but potentially overlook useful new information.",
+
+                "Combine footage with other observations",
+
+                "You develop a broader understanding of the opponent, but the additional research requires more preparation."
+            ]
+
+        ],
+
+
+        ai: [
+
+            [
+                "The Starting Lineup",
+
+                "An AI system recommends benching an experienced player based on recent performance data. However, your coaching staff believes the player's leadership is essential.",
+
+                "Follow the AI recommendation",
+
+                "You prioritize measurable performance, but the system may overlook leadership, experience, and team chemistry.",
+
+                "Trust the coaching staff",
+
+                "You preserve human judgment and experience, but may overlook valuable patterns identified by the AI system.",
+
+                "Review the recommendation with the coaching staff",
+
+                "You combine quantitative evidence with human experience, although the process requires more discussion and analysis."
+            ],
+
+            [
+                "Recruitment Bias",
+
+                "An AI recruitment system favors athletes from well-documented football programs, potentially overlooking talented players from smaller programs.",
+
+                "Use AI rankings as one recruitment input",
+
+                "You save scouting time, but biased rankings could still influence which players receive opportunities.",
+
+                "Suspend the recruitment system",
+
+                "You avoid reinforcing the system's potential bias, but lose the benefits of automated analysis.",
+
+                "Audit the system and expand traditional scouting",
+
+                "You may improve fairness and identify overlooked talent, but auditing and additional scouting require time and resources."
+            ],
+
+            [
+                "Explaining Predictions",
+
+                "Several players ask why an AI system ranks their performances differently from one another.",
+
+                "Provide explanations and allow players to challenge rankings",
+
+                "You encourage transparency and accountability, but the system's explanations may be incomplete.",
+
+                "Use AI rankings only for staff research",
+
+                "You limit the direct impact of rankings on players, but athletes receive less access to potentially useful insights.",
+
+                "Pause the rankings until the system is validated",
+
+                "You demonstrate caution and accountability, but delay the adoption of potentially beneficial technology."
+            ]
+
+        ],
+
+
+        motion: [
+
+            [
+                "Changing Technique",
+
+                "Motion sensors suggest changing a player's movement technique, but the player is comfortable with their current approach.",
+
+                "Test the new technique with qualified staff",
+
+                "The new approach may improve performance, but adapting to unfamiliar movement patterns requires time.",
+
+                "Retain the player's existing technique",
+
+                "You preserve the player's confidence and familiarity, but may miss an opportunity for improvement.",
+
+                "Collect more information before deciding",
+
+                "You reduce the risk of making a premature decision, but delay implementing potential improvements."
+            ],
+
+            [
+                "Sensor Accuracy",
+
+                "Two motion sensors provide conflicting measurements during a training session.",
+
+                "Recalibrate the sensors and repeat the test",
+
+                "You improve confidence in the measurements, but repeating the test costs valuable practice time.",
+
+                "Use observations from the coaching staff instead",
+
+                "You maintain the flow of training, but lose some of the quantitative information provided by the sensors.",
+
+                "Compare the readings with another validated method",
+
+                "You gather stronger evidence before making a decision, but additional testing requires more resources."
+            ],
+
+            [
+                "Individual Movement Patterns",
+
+                "A standard movement model identifies a player's unusual technique as inefficient, even though the player performs well.",
+
+                "Investigate the player's individual movement pattern",
+
+                "You recognize individual differences instead of relying entirely on standard measurements, but this requires specialist time.",
+
+                "Test a standardized technique with coaching staff",
+
+                "You create an opportunity to compare different techniques, but changing established habits could affect performance.",
+
+                "Keep the existing technique and monitor outcomes",
+
+                "You preserve the player's effective movement pattern, but could delay identifying a genuine problem."
+            ]
+
+        ]
+
+    };
+
+
+    // PROCEDURAL SCENARIO CONTEXTS
+
+    var contexts = [
+
+        "During preseason planning",
+
+        "During the regular season",
+
+        "Ahead of an important game"
+
+    ];
+
+
+    // RANDOM SELECTION FUNCTION
+
     function randomChoice(options) {
-        return options[Math.floor(Math.random() * options.length)];
+
+        return options[
+            Math.floor(Math.random() * options.length)
+        ];
+
     }
 
+
+    // ORIGINAL PROCEDURAL TEXT GENERATOR
+
     function generateString(rule) {
+
         return rule.replace(/#(\w+)#/g, function(match, key) {
+
             if (!obj[key] || obj[key].length === 0) {
+
                 return match;
+
             }
 
             return randomChoice(obj[key]);
+
         });
+
     }
+
+
+    // DISPLAY ORIGINAL TECHNOLOGY INSIGHTS
 
     function displayString() {
 
-        var selected = document.getElementById("category").value;
+        var selected =
+            document.getElementById("category").value;
 
         if (selected === "all") {
-            selected = randomChoice(Object.keys(technologies));
+
+            selected = randomChoice(
+                Object.keys(technologies)
+            );
+
         }
 
         var technology = technologies[selected];
 
-        obj.technology = [technology.name.toLowerCase()];
+        obj.technology = [
+            technology.name.toLowerCase()
+        ];
+
         obj.impact = technology.impact;
 
-        var sentence = generateString(randomChoice(obj.origin));
+        var sentence =
+            generateString(randomChoice(obj.origin));
 
         sentence =
-            sentence.charAt(0).toUpperCase() + sentence.slice(1);
+            sentence.charAt(0).toUpperCase() +
+            sentence.slice(1);
 
-        document.getElementById("technology-name").textContent =
-            technology.name;
+        document.getElementById("technology-name")
+            .textContent = technology.name;
 
-        document.getElementById("text-container").textContent =
-            sentence;
+        document.getElementById("text-container")
+            .textContent = sentence;
 
-        document.getElementById("limitation-text").textContent =
-            randomChoice(technology.limitations);
+        document.getElementById("limitation-text")
+            .textContent = randomChoice(
+                technology.limitations
+            );
 
         generatedCount++;
 
-        document.getElementById("counter").textContent =
-            "Insights generated: " + generatedCount;
+        document.getElementById("counter")
+            .textContent =
+                "Insights generated: " + generatedCount;
 
         toggleLimitations();
+
     }
+
+
+    // SHOW OR HIDE TECHNOLOGY LIMITATIONS
 
     function toggleLimitations() {
 
         var checked =
-            document.getElementById("show-limitations").checked;
+            document.getElementById("show-limitations")
+                .checked;
 
-        document.getElementById("limitations").style.display =
-            checked ? "block" : "none";
+        document.getElementById("limitations")
+            .style.display =
+                checked ? "block" : "none";
+
     }
+
+
+    // RESET THE ORIGINAL TECHNOLOGY EXPLORER
 
     function resetProject() {
 
-        document.getElementById("category").value = "all";
-        document.getElementById("show-limitations").checked = true;
-        document.getElementById("auto-generate").checked = true;
+        document.getElementById("category")
+            .value = "all";
+
+        document.getElementById("show-limitations")
+            .checked = true;
+
+        document.getElementById("auto-generate")
+            .checked = true;
 
         generatedCount = 0;
 
         displayString();
+
     }
 
+
+    // SWITCH BETWEEN PROJECT MODES
+
+    function switchMode(mode) {
+
+        activeMode = mode;
+
+        document.getElementById("explore-mode")
+            .hidden = mode !== "explore";
+
+        document.getElementById("manager-mode")
+            .hidden = mode !== "manager";
+
+        document.getElementById("explore-tab")
+            .setAttribute(
+                "aria-pressed",
+                String(mode === "explore")
+            );
+
+        document.getElementById("manager-tab")
+            .setAttribute(
+                "aria-pressed",
+                String(mode === "manager")
+            );
+
+        if (mode === "manager" && !currentScenario) {
+
+            newScenario();
+
+        }
+
+    }
+
+
+    // GENERATE A NEW MANAGEMENT SCENARIO
+
+    function newScenario() {
+
+        var category =
+            document.getElementById("manager-category")
+                .value;
+
+        var keys =
+            category === "all"
+                ? Object.keys(scenarioBank)
+                : [category];
+
+        var pool = [];
+
+        keys.forEach(function(key) {
+
+            scenarioBank[key].forEach(
+                function(data, index) {
+
+                    pool.push({
+
+                        key: key,
+
+                        id: key + index,
+
+                        data: data
+
+                    });
+
+                }
+            );
+
+        });
+
+
+        // Prevent the same scenario from appearing
+        // twice in a row.
+
+        var fresh = pool.filter(function(item) {
+
+            return item.id !== previousScenario;
+
+        });
+
+        currentScenario = randomChoice(
+            fresh.length ? fresh : pool
+        );
+
+        previousScenario = currentScenario.id;
+
+        answered = false;
+
+        var data = currentScenario.data;
+
+
+        // Display scenario technology and title.
+
+        document.getElementById("scenario-technology")
+            .textContent =
+                technologies[currentScenario.key].name;
+
+        document.getElementById("scenario-title")
+            .textContent = data[0];
+
+
+        // Randomly select the context of the scenario.
+
+        document.getElementById("scenario-story")
+            .textContent =
+                randomChoice(contexts) + ": " + data[1];
+
+
+        // Remove previous decision buttons.
+
+        var options =
+            document.getElementById("decision-options");
+
+        options.replaceChildren();
+
+
+        // Generate three interactive decision buttons.
+
+        for (let i = 0; i < 3; i++) {
+
+            var button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.textContent = data[2 + i * 2];
+
+            button.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+
+            button.addEventListener(
+                "click",
+                function() {
+
+                    showConsequence(i);
+
+                }
+            );
+
+            options.appendChild(button);
+
+        }
+
+
+        // Clear consequences from previous scenarios.
+
+        var panel =
+            document.getElementById("consequence");
+
+        panel.hidden = true;
+
+        panel.replaceChildren();
+
+        updateManagerCounter();
+
+    }
+
+
+    // DISPLAY THE CONSEQUENCE OF A USER DECISION
+
+    function showConsequence(index) {
+
+        if (!currentScenario || index < 0 || index > 2) {
+
+            return;
+
+        }
+
+        var panel =
+            document.getElementById("consequence");
+
+        var heading =
+            document.createElement("strong");
+
+        heading.textContent =
+            "Potential Consequences";
+
+        var result =
+            document.createElement("p");
+
+        result.textContent =
+            currentScenario.data[3 + index * 2];
+
+        var reflection =
+            document.createElement("p");
+
+        reflection.textContent =
+            "Reflection: Whose interests does your decision prioritize, and whose might it overlook?";
+
+        panel.replaceChildren(
+            heading,
+            result,
+            reflection
+        );
+
+        panel.hidden = false;
+
+
+        // Highlight the user's selected decision.
+
+        document.querySelectorAll(
+            "#decision-options button"
+        ).forEach(function(button, i) {
+
+            button.setAttribute(
+                "aria-pressed",
+                String(i === index)
+            );
+
+        });
+
+
+        // Count each scenario only once, even when
+        // the user explores multiple decisions.
+
+        if (!answered) {
+
+            scenariosExplored++;
+
+            answered = true;
+
+        }
+
+        updateManagerCounter();
+
+    }
+
+
+    // UPDATE THE NUMBER OF SCENARIOS EXPLORED
+
+    function updateManagerCounter() {
+
+        document.getElementById("manager-counter")
+            .textContent =
+                "Scenarios explored: " + scenariosExplored;
+
+    }
+
+
+    // RESET MANAGER MODE
+
+    function resetManager() {
+
+        scenariosExplored = 0;
+
+        previousScenario = null;
+
+        document.getElementById("manager-category")
+            .value = "all";
+
+        newScenario();
+
+    }
+
+
+    // OPEN AND CLOSE THE ABOUT SECTION
+
     function displayAbout() {
-        document.getElementById("myModal").style.display = "block";
+
+        document.getElementById("myModal")
+            .style.display = "block";
+
     }
 
     function closeAbout() {
-        document.getElementById("myModal").style.display = "none";
+
+        document.getElementById("myModal")
+            .style.display = "none";
+
     }
 
+
+    // Close the About section when clicking outside it.
+
     window.onclick = function(event) {
-        if (event.target === document.getElementById("myModal")) {
+
+        if (
+            event.target ===
+            document.getElementById("myModal")
+        ) {
+
             closeAbout();
+
         }
+
     };
 
-    window.addEventListener("keydown", function(event) {
-        if (event.key === "Escape") {
-            closeAbout();
+
+    // Close the About section using the Escape key.
+
+    window.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Escape") {
+
+                closeAbout();
+
+            }
+
         }
-    });
+    );
+
+
+    // GENERATE THE FIRST TECHNOLOGY INSIGHT
 
     displayString();
 
+
+    // AUTOMATIC REGENERATION
+    // Only runs in Explore Technologies mode.
+    // Manager Mode does not regenerate automatically.
+
     setInterval(function() {
 
-        if (document.getElementById("auto-generate").checked) {
+        if (
+
+            activeMode === "explore" &&
+
+            document.getElementById("auto-generate")
+                .checked &&
+
+            document.getElementById("myModal")
+                .style.display !== "block"
+
+        ) {
+
             displayString();
+
         }
 
     }, 30000);
